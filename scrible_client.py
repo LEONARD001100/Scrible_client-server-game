@@ -2,11 +2,11 @@ import socket
 import threading
 from tkinter import *
 
-# -------- SOCKET --------
+
 client = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 client.connect(("127.0.0.1", 5000))
 
-# -------- GUI --------
+
 root = Tk()
 root.title("Client (Drawer)")
 
@@ -17,7 +17,7 @@ word = input("Enter the secret word: ").lower()
 
 last_x, last_y = None, None
 
-# -------- DRAWING --------
+
 def start_draw(event):
     global last_x, last_y
     last_x, last_y = event.x, event.y
@@ -44,7 +44,7 @@ canvas.bind("<Button-1>", start_draw)
 canvas.bind("<B1-Motion>", draw)
 canvas.bind("<ButtonRelease-1>", stop_draw)
 
-# -------- RECEIVE GUESS --------
+
 def receive():
     while True:
         data = client.recv(1024).decode()

@@ -2,7 +2,7 @@ import socket
 import threading
 from tkinter import *
 
-# -------- SOCKET --------
+
 server = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
 server.bind(("127.0.0.1", 5000))
 server.listen(1)
@@ -11,7 +11,7 @@ print("Waiting for client...")
 conn, addr = server.accept()
 print("Connected to", addr)
 
-# -------- GUI --------
+
 root = Tk()
 root.title("Server (Guesser)")
 
@@ -26,7 +26,7 @@ result_label.pack()
 
 chances = 5
 
-# -------- RECEIVE DRAW --------
+
 def receive():
     global chances
     
@@ -44,17 +44,17 @@ def receive():
         
         elif data in ["CORRECT", "WRONG"]:
             if data == "CORRECT":
-                result_label.config(text="You guessed correctly! 🎉")
+                result_label.config(text="You guessed correctly!")
             else:
                 chances -= 1
                 result_label.config(text=f"Wrong! Chances left: {chances}")
                 
                 if chances == 0:
-                    result_label.config(text="Game Over ❌")
+                    result_label.config(text="Game Over")
 
 threading.Thread(target=receive, daemon=True).start()
 
-# -------- SEND GUESS --------
+
 def send_guess():
     guess = entry.get()
     conn.send(f"GUESS {guess}".encode())
